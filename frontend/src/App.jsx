@@ -84,14 +84,23 @@ export default function App() {
         }
 
         const data = await apiRequest(`/posts?${params.toString()}`);
+        const incomingPosts = Array.isArray(data?.posts) ? data.posts : [];
 
         setPosts((prev) => {
-          if (!append) return data.posts;
-          const seenIds = new Set(prev.map((p) => p._id));
-          const uniqueIncoming = data.posts.filter((p) => !seenIds.has(p._id));
-          return [...prev, ...uniqueIncoming];
+          const safePrev = Array.isArray(prev) ? prev : [];
+          if (!append) return incomingPosts;
+          const seenIds = new Set(safePrev.map((p) => p._id));
+          const uniqueIncoming = incomingPosts.filter((p) => !seenIds.has(p._id));
+          return [...safePrev, ...uniqueIncoming];
         });
-        setPagination(data.pagination);
+        setPagination(
+          data?.pagination || {
+            page: targetPage,
+            totalPages: 1,
+            totalPosts: incomingPosts.length,
+            hasMore: false,
+          }
+        );
         setPage(targetPage);
       } catch (err) {
         setFeedError(err.message || 'Could not load posts.');
