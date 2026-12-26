@@ -94,7 +94,7 @@ npm run dev            # Runs on http://localhost:5001
 ### 2. Frontend
 ```bash
 cd frontend
-cp .env.example .env   # Defaults to http://localhost:5001/api
+cp .env.example .env   # Defaults to APP_API_URL=http://localhost:5001/api
 npm install
 npm run dev            # Runs on http://localhost:5173
 ```
