@@ -2,6 +2,11 @@
 
 A full-stack social post web application inspired by the **TaskPlanet** Social page, built with React.js, Node.js, Express, MongoDB, and pure custom CSS.
 
+## Live Demo
+- **Frontend (Vercel):** https://taskplanet-social-app-gilt.vercel.app/
+- **Backend API (Render):** https://taskplanet-social-app-api.onrender.com ([Health Check](https://taskplanet-social-app-api.onrender.com/api/health))
+  *(Note: Hosted on Render's free tier, so the first request after inactivity may take ~30–50 seconds to wake up.)*
+
 ## Tech Stack
 - **Frontend:** React.js (Vite) + Pure Custom CSS (no TailwindCSS, no external UI component library)
 - **Backend:** Node.js + Express
